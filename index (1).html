@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TZR GUILD BOT</title>
+<style>
+:root{--bg:#080d18;--panel:#111b2d;--line:#263650;--text:#f4f7fb;--muted:#a9b7cc;--blue:#36a9ff;--cyan:#62e5ef;--green:#48d597}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#153451 0,transparent 34%),var(--bg);color:var(--text);font:16px/1.5 system-ui,Arial,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:22px}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0 26px}.brand{font-weight:900;letter-spacing:1px}.brand span{color:var(--cyan)}a{color:var(--cyan);text-decoration:none}.btn{display:inline-block;border:0;border-radius:12px;background:linear-gradient(100deg,var(--blue),var(--cyan));color:#06111d;padding:12px 18px;font-weight:800;cursor:pointer}
+.hero{padding:32px 0 26px}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(34px,7vw,64px);line-height:1.02;margin:12px 0}.hero p{color:var(--muted);max-width:620px}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin:20px 0}.card{background:linear-gradient(145deg,#142238,#0e1727);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 16px 40px #0005}.card h2{margin-top:0}.field{margin:16px 0}.field label{display:block;font-weight:700;margin-bottom:7px}.field input,.field select{width:100%;padding:13px;border:1px solid #344763;border-radius:11px;background:#091321;color:var(--text);font:inherit}.hint,.muted{color:var(--muted);font-size:13px}.features{display:grid;gap:12px}.feature{padding:14px;border:1px solid var(--line);border-radius:13px;background:#0c1727}.feature b{display:block}.status{margin-top:15px;padding:13px;border-radius:12px;background:#0a2a26;border:1px solid #1b6855;color:#a8f5d6;display:none}.notice{border-left:3px solid #e7b85a;padding:10px 13px;color:#d9c99e;background:#2a2417;border-radius:8px;font-size:13px;margin-top:15px}footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.nav{align-items:flex-start}.nav .btn{padding:10px 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <div class="brand">⚡ TZR <span>GUILD BOT</span></div>
+    <a class="btn" href="https://t.me/novhn" target="_blank" rel="noopener">Telegram Support ↗</a>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">GUILD SERVICE PORTAL</div>
+      <h1>YOUR GUILD.<br><span style="color:var(--cyan)">YOUR CONTROL.</span></h1>
+      <p>Welcome to TZR GUILD BOT — submit a guild service request and check the request details. For help, contact us on Telegram.</p>
+    </section>
+    <section class="grid">
+      <div class="card">
+        <h2>Submit a service request</h2>
+        <form id="requestForm">
+          <div class="field"><label for="guild">Free Fire Guild ID</label><input id="guild" inputmode="numeric" maxlength="24" placeholder="Enter your Guild ID" required></div>
+          <div class="field"><label for="count">Requested service slots</label><select id="count"><option value="1">1 slot</option><option value="2">2 slots</option><option value="3">3 slots</option><option value="4" selected>4 slots</option></select></div>
+          <div class="field"><label for="contact">Telegram username (optional)</label><input id="contact" placeholder="@yourusername"></div>
+          <button class="btn" type="submit">Create request</button>
+          <p class="hint">This demo saves the request only in this page session. It does not connect to Free Fire or send bots into matches.</p>
+          <div class="status" id="status" role="status"></div>
+        </form>
+        <div class="notice">No game automation is included. Requests are for manual review and legitimate guild support only. Never share your game password or OTP.</div>
+      </div>
+      <aside class="card">
+        <h2>Service dashboard</h2>
+        <div class="features">
+          <div class="feature">🛡️ <b>Guild request</b><span class="muted">Submit a Guild ID for review.</span></div>
+          <div class="feature">📋 <b>Request tracking</b><span class="muted">See the confirmation for this demo request.</span></div>
+          <div class="feature">💬 <b>Telegram support</b><span class="muted">Get help through the official support link.</span></div>
+          <div class="feature">⭐ <b>Premium-ready layout</b><span class="muted">A plan section can be connected after pricing and payment setup.</span></div>
+        </div>
+        <p style="margin:20px 0 0"><a href="https://t.me/novhn" target="_blank" rel="noopener">Open @novhn on Telegram →</a></p>
+      </aside>
+    </section>
+  </main>
+  <footer>© 2026 TZR GUILD BOT · Independent community service page. Not affiliated with Garena or Free Fire.</footer>
+</div>
+<script>
+document.getElementById('requestForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const guild=document.getElementById('guild').value.trim();
+  const count=document.getElementById('count').value;
+  const contact=document.getElementById('contact').value.trim();
+  const status=document.getElementById('status');
+  if(!/^[0-9]{5,24}$/.test(guild)){status.style.display='block';status.textContent='Please enter a numeric Guild ID (5–24 digits).';return;}
+  status.style.display='block';
+  status.innerHTML='<strong>Request prepared!</strong><br>Guild ID: '+guild+'<br>Requested slots: '+count+'<br>Telegram: '+(contact||'Not provided')+'<br><span style="font-size:12px">Demo only — this request has not been sent to a server. Contact support to arrange legitimate guild assistance.</span>';
+});
+</script>
+</body>
+</html>
